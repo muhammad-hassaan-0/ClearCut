@@ -1,0 +1,13 @@
+[project]
+name = "tools"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.116.1",
+    "pillow>=12.2.0",
+    "python-multipart>=0.0.20",
+    "rembg[cpu]>=2.0.75",
+    "uvicorn[standard]>=0.35.0",
+]

@@ -1,0 +1,414 @@
+.page {
+  min-height: 100vh;
+  padding: 3rem 1.25rem;
+  background:
+    radial-gradient(circle at 85% 10%, #cce7ff 0%, transparent 40%),
+    radial-gradient(circle at 15% 90%, #ffe5cf 0%, transparent 45%),
+    #f6f7f9;
+}
+
+.main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2rem;
+  border: 1px solid rgba(17, 22, 30, 0.08);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 20px 50px rgba(13, 25, 41, 0.08);
+  animation: enter 420ms ease-out;
+}
+
+.header {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.kicker {
+  width: fit-content;
+  border: 1px solid #cfd7df;
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  color: #36506d;
+}
+
+.header h1 {
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: clamp(1.9rem, 2.2vw, 3rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #111b27;
+}
+
+.header p {
+  max-width: 56ch;
+  color: #4d6078;
+  line-height: 1.65;
+}
+
+.panel {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.form > * {
+  min-width: 0;
+}
+
+.modeSelector {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  width: fit-content;
+  border: 1px solid #c7d5e2;
+  border-radius: 12px;
+  padding: 0.2rem;
+  background: #f7fbff;
+}
+
+.modeButton {
+  border: 0;
+  border-radius: 9px;
+  padding: 0.5rem 0.9rem;
+  background: transparent;
+  color: #46617d;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modeButtonActive {
+  background: #ffffff;
+  color: #184d7d;
+  box-shadow: 0 2px 8px rgba(24, 77, 125, 0.18);
+}
+
+.modeButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.fileInputLabel {
+  border: 1px dashed #b4c2cf;
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  color: #1f3349;
+  font-weight: 500;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 200ms ease, transform 180ms ease;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fileInputLabel:hover {
+  border-color: #4c7399;
+  transform: translateY(-1px);
+}
+
+.primaryButton,
+.secondaryButton {
+  border: 0;
+  border-radius: 12px;
+  padding: 0.9rem 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 200ms ease, opacity 150ms ease;
+  max-width: 100%;
+}
+
+.buttonContent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.spinner,
+.spinnerLarge {
+  display: inline-block;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  animation: spin 700ms linear infinite;
+}
+
+.spinner {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.processingHint {
+  grid-column: 1 / -1;
+  color: #3f5873;
+  font-size: 0.9rem;
+}
+
+.primaryButton {
+  color: #f5f8fb;
+  background: linear-gradient(130deg, #0d4f8e, #0f6bc2);
+  box-shadow: 0 12px 20px rgba(15, 86, 158, 0.25);
+}
+
+.primaryButton:hover:not(:disabled),
+.secondaryButton:hover {
+  transform: translateY(-1px);
+}
+
+.primaryButton:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.error {
+  grid-column: 1 / -1;
+  color: #a63a32;
+  font-size: 0.93rem;
+}
+
+.previews {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.72fr) minmax(0, 1.28fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.outputColumn {
+  display: grid;
+  gap: 0.8rem;
+  align-content: start;
+}
+
+.previewCard {
+  border: 1px solid #dde5ed;
+  border-radius: 16px;
+  background: #fff;
+  padding: 1rem;
+  display: grid;
+  gap: 0.75rem;
+  min-height: 380px;
+}
+
+.previewCardInput {
+  min-height: 290px;
+}
+
+.previewCardOutput {
+  min-height: 500px;
+}
+
+.previewCard h2 {
+  font-size: 0.95rem;
+  color: #3d5370;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.previewSurface {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #edf2f6;
+  border-radius: 12px;
+  min-height: 300px;
+  background:
+    linear-gradient(45deg, #f2f6fa 25%, transparent 25%),
+    linear-gradient(-45deg, #f2f6fa 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #f2f6fa 75%),
+    linear-gradient(-45deg, transparent 75%, #f2f6fa 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  overflow: hidden;
+}
+
+.previewSurfaceInput {
+  min-height: 210px;
+}
+
+.previewSurfaceOutput {
+  min-height: 420px;
+}
+
+.loadingOverlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 0.65rem;
+  background: rgba(19, 27, 37, 0.56);
+  backdrop-filter: blur(2px);
+  z-index: 2;
+}
+
+.spinnerLarge {
+  width: 2rem;
+  height: 2rem;
+  margin: 0 auto;
+}
+
+.loadingOverlay p {
+  color: #f3f7fb;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+}
+
+.previewSurface p {
+  color: #74879d;
+  font-size: 0.95rem;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+.previewImage {
+  padding: 0.5rem;
+  object-fit: contain;
+}
+
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  background: #eff5fb;
+  color: #1f4c78;
+  border: 1px solid #cbdded;
+  text-decoration: none;
+}
+
+.outputDownload {
+  align-self: end;
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding: 1rem 0.7rem;
+  }
+
+  .main {
+    padding: 1rem;
+    border-radius: 18px;
+  }
+
+  .form {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .modeSelector {
+    width: 100%;
+  }
+
+  .modeButton {
+    flex: 1;
+    text-align: center;
+  }
+
+  .previews {
+    grid-template-columns: 1fr;
+  }
+
+  .previewCardInput {
+    min-height: 140px;
+    padding: 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .previewCardInput h2 {
+    display: none;
+  }
+
+  .previewCardOutput {
+    min-height: 380px;
+  }
+
+  .previewSurfaceInput {
+    min-height: 84px;
+  }
+
+  .previewSurfaceOutput {
+    min-height: 290px;
+  }
+
+  .fileInputLabel,
+  .primaryButton,
+  .secondaryButton {
+    width: 100%;
+  }
+
+  .outputDownload {
+    width: 100%;
+    align-self: stretch;
+  }
+}
+
+@media (max-width: 520px) {
+  .page {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .main {
+    padding: 0.85rem;
+  }
+
+  .header h1 {
+    font-size: clamp(1.45rem, 8vw, 1.9rem);
+  }
+
+  .header p {
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .previewCardOutput {
+    min-height: 340px;
+  }
+
+  .previewSurfaceOutput {
+    min-height: 255px;
+  }
+
+  .previewImage {
+    padding: 0.35rem;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
