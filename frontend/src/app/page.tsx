@@ -153,8 +153,8 @@ export default function Home() {
     <div className={styles.page}>
       <main className={styles.main}>
         <header className={styles.header}>
-          <p className={styles.kicker}>AI IMAGE TOOL</p>
-          <h1>Studio-grade background remover</h1>
+          <p className={styles.kicker}>CLEAR CUT</p>
+          <h1>Professional AI background removal</h1>
           <p>
             Upload a photo and get a high-quality transparent PNG at original resolution.
           </p>

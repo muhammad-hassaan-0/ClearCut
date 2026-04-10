@@ -28,7 +28,7 @@ def _get_rembg_session(model_name: str) -> Any:
     return new_session(model_name)
 
 
-app = FastAPI(title="Background Remover API", version="1.0.0")
+app = FastAPI(title="Clear Cut API", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,

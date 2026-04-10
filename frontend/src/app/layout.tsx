@@ -13,8 +13,8 @@ const bodyFont = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Background Remover Pro",
-  description: "Upload an image and download a high-quality transparent PNG.",
+  title: "Clear Cut",
+  description: "Clear Cut removes image backgrounds and returns transparent PNGs with quality and speed modes.",
 };
 
 export default function RootLayout({

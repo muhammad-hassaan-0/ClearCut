@@ -1,7 +1,7 @@
 [project]
-name = "tools"
+name = "clear-cut"
 version = "0.1.0"
-description = "Add your description here"
+description = "Clear Cut full-stack AI background removal project"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
